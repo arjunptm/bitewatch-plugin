@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bitewatch",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Estimate meals and prepare import links for review in BiteWatch.",
   "author": { "name": "Ludic Methods" },
   "homepage": "https://bitewatch.ludicmethods.com",

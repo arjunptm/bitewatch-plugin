@@ -1,0 +1,8 @@
+{
+  "version": "0.1.2",
+  "website": "https://bitewatch.ludicmethods.com",
+  "repository": "https://github.com/arjunptm/bitewatch-plugin",
+  "latestMetadata": "https://raw.githubusercontent.com/arjunptm/bitewatch-plugin/main/latest.json",
+  "latestRelease": "https://github.com/arjunptm/bitewatch-plugin/releases/latest",
+  "latestDownload": "https://github.com/arjunptm/bitewatch-plugin/releases/latest/download/bitewatch.zip"
+}

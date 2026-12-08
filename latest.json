@@ -1,7 +1,7 @@
 {
-  "version": "0.1.1",
-  "release_url": "https://github.com/arjunptm/bitewatch-plugin/releases/tag/v0.1.1",
-  "download_url": "https://github.com/arjunptm/bitewatch-plugin/releases/download/v0.1.1/bitewatch.zip",
-  "sha256": "5930135569f80dc7dc665f96cce1c4e912521809f3a58cbdd0d3cdec590b1b75",
-  "release_notes": "Adds Open in BiteWatch and Copy import URL actions where supported, with a copyable link fallback."
+  "version": "0.1.2",
+  "release_url": "https://github.com/arjunptm/bitewatch-plugin/releases/tag/v0.1.2",
+  "download_url": "https://github.com/arjunptm/bitewatch-plugin/releases/download/v0.1.2/bitewatch.zip",
+  "sha256": "65aa6a3d9138093b785d2322ae7d45c497c5e28cb92e4c8046783b8889ec5869",
+  "release_notes": "Adds best-effort plugin update discovery, prevents accidental downgrades, and provides guidance for installing newer official releases while preserving offline meal logging."
 }
