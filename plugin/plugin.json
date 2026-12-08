@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bitewatch",
+  "version": "0.1.1",
+  "description": "Estimate meals and prepare import links for review in BiteWatch.",
+  "author": { "name": "Ludic Methods" },
+  "homepage": "https://bitewatch.ludicmethods.com",
+  "repository": "https://github.com/arjunptm/food-assist",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BiteWatch",
+        "shortDescription": "Estimate and log meals",
+        "longDescription": "Estimate meals from descriptions, photos, labels, and recipes. Open the import link in BiteWatch to review and confirm the meal.",
+        "developerName": "Ludic Methods",
+        "category": "Other",
+        "websiteURL": "https://bitewatch.ludicmethods.com",
+        "privacyPolicyURL": "https://bitewatch.ludicmethods.com/privacy.html",
+        "logo": "./assets/bitewatch-192.png",
+        "composerIcon": "./assets/bitewatch-192.png",
+        "defaultPrompt": "Estimate this meal for BiteWatch."
+      }
+    }
+  }
+}

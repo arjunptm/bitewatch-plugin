@@ -1,0 +1,239 @@
+{
+  "name": "BiteWatch AI meal import",
+  "current_version": 1,
+  "instructions_url": "https://bitewatch.ludicmethods.com/ai-import",
+  "schema_embedded": true,
+  "schema_url": "https://bitewatch.ludicmethods.com/.well-known/schema-v1.json",
+  "schema_url_purpose": "Optional standalone copy for JSON Schema consumers; do not fetch it when payload_schema is present.",
+  "payload_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://bitewatch.ludicmethods.com/.well-known/schema-v1.json",
+    "title": "BiteWatch AI meal import payload v1",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "v",
+      "meal",
+      "items"
+    ],
+    "properties": {
+      "v": {
+        "const": 1
+      },
+      "date": {
+        "type": "string",
+        "format": "date",
+        "description": "Omit unless the user specified a date."
+      },
+      "meal_time": {
+        "type": "string",
+        "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+        "description": "Omit unless the user specified a time."
+      },
+      "meal": {
+        "type": "string",
+        "enum": [
+          "breakfast",
+          "lunch",
+          "dinner",
+          "snack",
+          "drink",
+          "dessert",
+          "other"
+        ]
+      },
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 30,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "item",
+            "confidence",
+            "source"
+          ],
+          "properties": {
+            "item": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "quantity": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "calories": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "protein_g": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "carbs_g": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "fat_g": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "sat_fat_g": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "fiber_g": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "added_sugar_g": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "sodium_mg": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "photo",
+                "text",
+                "photo + text",
+                "restaurant",
+                "barcode",
+                "manual",
+                "estimated"
+              ]
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        }
+      }
+    }
+  },
+  "import_base": "https://bitewatch.ludicmethods.com/ai-import#v1:",
+  "encoding": "Minify the JSON payload, apply JavaScript encodeURIComponent to the complete JSON string, and append it after import_base.",
+  "max_fragment_characters": 16000,
+  "example_payload": {
+    "v": 1,
+    "meal": "breakfast",
+    "items": [
+      {
+        "item": "Dosa",
+        "quantity": "2",
+        "calories": 340,
+        "protein_g": 8,
+        "carbs_g": 58,
+        "fat_g": 8,
+        "confidence": "medium",
+        "source": "estimated"
+      },
+      {
+        "item": "Coconut chutney",
+        "quantity": "2 tbsp",
+        "calories": 110,
+        "protein_g": 2,
+        "carbs_g": 6,
+        "fat_g": 9,
+        "confidence": "low",
+        "source": "estimated"
+      },
+      {
+        "item": "Coffee with milk",
+        "quantity": "1 cup",
+        "calories": 70,
+        "protein_g": 3,
+        "carbs_g": 8,
+        "fat_g": 3,
+        "confidence": "medium",
+        "source": "estimated"
+      }
+    ]
+  },
+  "example_url": "https://bitewatch.ludicmethods.com/ai-import#v1:%7B%22v%22%3A1%2C%22meal%22%3A%22breakfast%22%2C%22items%22%3A%5B%7B%22item%22%3A%22Dosa%22%2C%22confidence%22%3A%22medium%22%2C%22source%22%3A%22estimated%22%2C%22quantity%22%3A%222%22%2C%22calories%22%3A340%2C%22protein_g%22%3A8%2C%22carbs_g%22%3A58%2C%22fat_g%22%3A8%7D%2C%7B%22item%22%3A%22Coconut%20chutney%22%2C%22confidence%22%3A%22low%22%2C%22source%22%3A%22estimated%22%2C%22quantity%22%3A%222%20tbsp%22%2C%22calories%22%3A110%2C%22protein_g%22%3A2%2C%22carbs_g%22%3A6%2C%22fat_g%22%3A9%7D%2C%7B%22item%22%3A%22Coffee%20with%20milk%22%2C%22confidence%22%3A%22medium%22%2C%22source%22%3A%22estimated%22%2C%22quantity%22%3A%221%20cup%22%2C%22calories%22%3A70%2C%22protein_g%22%3A3%2C%22carbs_g%22%3A8%2C%22fat_g%22%3A3%7D%5D%7D",
+  "rules": [
+    "The embedded payload_schema is authoritative and complete; do not retrieve schema_url when payload_schema is present.",
+    "Show the itemized nutrition estimate before the link.",
+    "Do not include an email, user ID, account identity, or client request ID.",
+    "Do not claim the meal is saved; BiteWatch requires the signed-in user to confirm.",
+    "Do not invent a link if this complete specification cannot be retrieved."
+  ],
+  "discovery_url": "https://bitewatch.ludicmethods.com/.well-known/bitewatch-import",
+  "default_preferences": "My goal is useful food tracking without obsessing over precision. Prefer honest uncertainty over false precision.\n\nWhen I describe food or share meal photos, make reasonable estimates when exact measurements are unavailable. Use ranges when they communicate uncertainty better than a precise number.\n\nAsk follow-up questions only when the missing information would significantly change the estimate. Otherwise, make a reasonable assumption and tell me briefly what you assumed.\n\nKeep nutritionally meaningful parts of a meal separate when useful, while grouping minor toppings, garnishes, vegetables, condiments, or similar small components when that makes the estimate easier to understand.\n\nFor nutrients that cannot reasonably be determined from the information available, prefer unknown over invented precision. Use zero only when zero is genuinely justified.\n\nKeep your explanations practical and reasonably concise. Do not shame me for my food choices or unnecessarily optimize every meal. Focus on useful tracking and sustainable habits.",
+  "additional_examples": [
+    {
+      "payload": {
+        "v": 1,
+        "date": "2026-09-18",
+        "meal_time": "13:05",
+        "meal": "lunch",
+        "items": [
+          {
+            "item": "Poulet rôti & riz (½ serving)",
+            "confidence": "medium",
+            "source": "restaurant",
+            "calories": 310,
+            "protein_g": 24,
+            "sodium_mg": null
+          },
+          {
+            "item": "Café + lait",
+            "confidence": "low",
+            "source": "estimated",
+            "quantity": "1 cup",
+            "notes": "Unsweetened, about 10% milk by volume.",
+            "calories": 60,
+            "added_sugar_g": 0
+          }
+        ]
+      },
+      "url": "https://bitewatch.ludicmethods.com/ai-import#v1:%7B%22v%22%3A1%2C%22date%22%3A%222026-09-18%22%2C%22meal_time%22%3A%2213%3A05%22%2C%22meal%22%3A%22lunch%22%2C%22items%22%3A%5B%7B%22item%22%3A%22Poulet%20r%C3%B4ti%20%26%20riz%20(%C2%BD%20serving)%22%2C%22confidence%22%3A%22medium%22%2C%22source%22%3A%22restaurant%22%2C%22calories%22%3A310%2C%22protein_g%22%3A24%2C%22sodium_mg%22%3Anull%7D%2C%7B%22item%22%3A%22Caf%C3%A9%20%2B%20lait%22%2C%22confidence%22%3A%22low%22%2C%22source%22%3A%22estimated%22%2C%22quantity%22%3A%221%20cup%22%2C%22notes%22%3A%22Unsweetened%2C%20about%2010%25%20milk%20by%20volume.%22%2C%22calories%22%3A60%2C%22added_sugar_g%22%3A0%7D%5D%7D"
+    }
+  ]
+}
